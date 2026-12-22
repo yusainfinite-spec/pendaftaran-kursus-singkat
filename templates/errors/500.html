@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Kesalahan Server{% endblock %}
+
+{% block content %}
+<section class="card empty-state">
+    <h1>Terjadi Kesalahan Server</h1>
+    <p>Terjadi gangguan pada server. Silakan muat ulang halaman beberapa saat lagi.</p>
+    <div class="form-actions actions-center">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Kembali ke Beranda</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Ringkasan Data{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Ringkasan Data</h1>
+        <p class="page-subtitle">Rekap jumlah kelas kursus, peserta terdaftar, dan sisa kursi tersedia.</p>
+    </div>
+    <div class="header-actions">
+        <a href="{{ url_for('courses.create_course') }}" class="btn btn-primary">+ Tambah Kursus</a>
+        <a href="{{ url_for('registrations.create_registration') }}" class="btn btn-accent">+ Daftar Peserta</a>
+    </div>
+</div>
+
+<section class="grid-4 stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Kelas Kursus</div>
+        <div class="stat-value">{{ total_courses }}</div>
+        <div class="stat-note">Jumlah seluruh kelas aktif</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Pendaftaran</div>
+        <div class="stat-value">{{ total_registrations }}</div>
+        <div class="stat-note">Jumlah seluruh peserta terdaftar</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Sisa Kursi Tersedia</div>
+        <div class="stat-value">{{ remaining_seats }}</div>
+        <div class="stat-note">Dari kapasitas {{ total_quota }} kursi</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Kelas Kuota Penuh</div>
+        <div class="stat-value">{{ full_courses }}</div>
+        <div class="stat-note">Kelas yang kuotanya sudah penuh</div>
+    </div>
+</section>
+
+<div class="grid-2">
+    <section class="card">
+        <h2>Rekapitulasi per Kelas Kursus</h2>
+        {% if per_course %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Nama Kursus</th>
+                            <th>Terdaftar</th>
+                            <th>Kuota</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in per_course %}
+                        <tr>
+                            <td><strong>{{ item.kode_kursus }}</strong></td>
+                            <td>
+                                <a href="{{ url_for('search_detail.course_detail', course_id=item.id) }}">
+                                    {{ item.nama_kursus }}
+                                </a>
+                            </td>
+                            <td>{{ item.jumlah_terdaftar }}</td>
+                            <td>{{ item.kuota }}</td>
+                            <td>
+                                {% if item.jumlah_terdaftar >= item.kuota %}
+                                    <span class="badge badge-full">Penuh</span>
+                                {% else %}
+                                    <span class="badge badge-open">Sisa {{ item.sisa_kuota }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty-state">Belum ada kelas kursus.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Rekapitulasi per Kategori</h2>
+        {% if per_category %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kategori</th>
+                            <th>Jumlah Kelas</th>
+                            <th>Total Pendaftar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in per_category %}
+                        <tr>
+                            <td><span class="badge badge-category">{{ row.kategori }}</span></td>
+                            <td>{{ row.jumlah_kelas }}</td>
+                            <td>{{ row.jumlah_peserta }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty-state">Belum ada kategori kursus.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

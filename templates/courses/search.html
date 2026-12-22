@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Cari Kelas Kursus{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Cari Kelas Kursus</h1>
+        <p class="page-subtitle">Temukan kelas kursus berdasarkan kode, nama kelas, instruktur, atau kategori.</p>
+    </div>
+    <a href="{{ url_for('courses.list_courses') }}" class="btn btn-outline">Semua Kelas Kursus</a>
+</div>
+
+<section class="card">
+    <form method="get" action="/kursus/cari" class="filter-bar">
+        <div class="form-group filter-input filter-field">
+            <label for="q">Kata Kunci</label>
+            <input
+                type="text"
+                id="q"
+                name="q"
+                class="form-control"
+                value="{{ q }}"
+                placeholder="Kosongkan untuk menampilkan seluruh kelas..."
+            >
+        </div>
+        <div class="form-group filter-select filter-field">
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="kategori" class="form-control">
+                <option value="">Semua Kategori</option>
+                {% for cat in categories %}
+                    {% if selected_kategori == cat %}
+                        <option value="{{ cat }}" selected>{{ cat }}</option>
+                    {% else %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Filter</button>
+        {% if has_filter %}
+            <a href="{{ url_for('search_detail.search_courses') }}" class="btn btn-outline">Reset</a>
+        {% endif %}
+    </form>
+</section>
+
+<section class="card">
+    {% if has_filter %}
+        <div class="alert alert-info">
+            Ditemukan <strong>{{ courses | length }}</strong> kelas kursus
+            {% if q %} untuk kata kunci "<strong>{{ q }}</strong>"{% endif %}
+            {% if selected_kategori %} pada kategori <strong>{{ selected_kategori }}</strong>{% endif %}.
+        </div>
+    {% endif %}
+
+    {% if has_filter and not courses %}
+        <div class="empty-state">
+            <p>
+                Tidak ditemukan kelas kursus yang cocok dengan pencarian Anda
+                {% if q %} ("{{ q }}"){% endif %}
+                {% if selected_kategori %} pada kategori "{{ selected_kategori }}"{% endif %}.
+            </p>
+            <a href="{{ url_for('search_detail.search_courses') }}" class="btn btn-outline btn-sm">Tampilkan Semua</a>
+        </div>
+    {% else %}
+        {% set empty_message = "Belum ada data kelas kursus." %}
+        {% include "courses/_table.html" %}
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Detail Pendaftaran #{{ registration.id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Detail Pendaftaran #{{ registration.id }}</h1>
+        <p class="page-subtitle">Informasi peserta dan kelas kursus yang diikuti.</p>
+    </div>
+    <div class="header-actions">
+        <a href="{{ url_for('search_detail.course_detail', course_id=registration.course_id) }}" class="btn btn-primary">
+            Lihat Kelas Kursus
+        </a>
+        <a href="{{ url_for('registrations.list_registrations') }}" class="btn btn-outline">Kembali ke Daftar</a>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Identitas Peserta</h2>
+    <div class="detail-grid">
+        <div>
+            <div class="detail-item-label">Nama Peserta</div>
+            <div class="detail-item-value">{{ registration.nama_peserta }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">NIM / Identitas</div>
+            <div class="detail-item-value"><code>{{ registration.nim_identitas }}</code></div>
+        </div>
+        <div>
+            <div class="detail-item-label">Nomor HP</div>
+            <div class="detail-item-value"><code>{{ registration.no_hp }}</code></div>
+        </div>
+        <div>
+            <div class="detail-item-label">Email</div>
+            <div class="detail-item-value">{{ registration.email }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Status</div>
+            <div class="detail-item-value"><span class="badge badge-open">{{ registration.status }}</span></div>
+        </div>
+        <div>
+            <div class="detail-item-label">Waktu Pendaftaran</div>
+            <div class="detail-item-value">{{ registration.waktu_daftar }}</div>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Kelas Kursus</h2>
+    <div class="detail-grid">
+        <div>
+            <div class="detail-item-label">Kode &amp; Nama Kursus</div>
+            <div class="detail-item-value">{{ registration.kode_kursus }} — {{ registration.nama_kursus }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Kategori</div>
+            <div class="detail-item-value">{{ registration.kategori }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Instruktur</div>
+            <div class="detail-item-value">{{ registration.instruktur }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Tanggal Mulai &amp; Biaya</div>
+            <div class="detail-item-value">{{ registration.tanggal_mulai | tanggal_id }} — {{ registration.biaya | rupiah }}</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

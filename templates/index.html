@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda — KelasKilat{% endblock %}
+
+{% block content %}
+<section class="card hero">
+    <h1>Selamat Datang di KelasKilat</h1>
+    <p>
+        Platform pendaftaran kursus singkat untuk membantu penyelenggara membuka kelas pelatihan terarah
+        sekaligus memudahkan calon peserta menemukan kelas, mengecek jadwal dan sisa kursi, lalu mendaftar secara langsung.
+    </p>
+    <div class="hero-actions">
+        <a href="{{ url_for('courses.list_courses') }}" class="btn btn-hero-light">Jelajahi Kelas Kursus</a>
+        <a href="{{ url_for('registrations.create_registration') }}" class="btn btn-hero-outline">Daftar Sebagai Peserta</a>
+        <a href="{{ url_for('summary.index') }}" class="btn btn-hero-outline">Lihat Ringkasan Kelas</a>
+    </div>
+</section>
+
+<div class="grid-2">
+    <section class="card">
+        <h2>Tujuan Website</h2>
+        <ul class="info-list">
+            <li>Menyediakan katalog kelas kursus singkat lengkap dengan jadwal, instruktur, biaya, dan informasi sisa kuota.</li>
+            <li>Mempermudah pencatatan pendaftaran peserta secara tertib agar setiap kelas memiliki daftar peserta yang jelas.</li>
+            <li>Menjaga keakuratan kuota kelas serta mencegah adanya kode kelas maupun pendaftaran peserta yang ganda.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Pengguna Sasaran</h2>
+        <ul class="info-list">
+            <li><strong>Penyelenggara &amp; Admin Kursus:</strong> Membuka kelas baru, memantau daftar pendaftar tiap kelas, dan meninjau ketersediaan kuota.</li>
+            <li><strong>Calon Peserta (Mahasiswa &amp; Umum):</strong> Mencari kursus sesuai minat, melihat rincian materi dan jadwal, lalu mendaftarkan diri ke kelas pilihan.</li>
+        </ul>
+    </section>
+</div>
+
+<section class="card">
+    <h2>Navigasi Fitur Utama</h2>
+    <div class="grid-3">
+        <div class="stat-card">
+            <div class="stat-label">Katalog &amp; Kelola Kelas</div>
+            <p class="page-subtitle">Lihat seluruh kelas yang sedang dibuka atau tambahkan jadwal kursus singkat baru.</p>
+            <div class="form-actions">
+                <a href="{{ url_for('courses.list_courses') }}" class="btn btn-primary btn-sm">Daftar Kursus</a>
+                <a href="{{ url_for('courses.create_course') }}" class="btn btn-outline btn-sm">Tambah Kursus</a>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Pencarian Kelas</div>
+            <p class="page-subtitle">Temukan kelas berdasarkan nama kursus, kode, instruktur, atau kategori belajar.</p>
+            <div class="form-actions">
+                <a href="{{ url_for('search_detail.search_courses') }}" class="btn btn-primary btn-sm">Cari Kursus</a>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Pendaftaran &amp; Ringkasan</div>
+            <p class="page-subtitle">Isi formulir pendaftaran peserta, lihat daftar pendaftar, atau pantau rekap kuota kelas.</p>
+            <div class="form-actions">
+                <a href="{{ url_for('registrations.create_registration') }}" class="btn btn-accent btn-sm">Daftar Peserta</a>
+                <a href="{{ url_for('registrations.list_registrations') }}" class="btn btn-outline btn-sm">Pendaftar</a>
+                <a href="{{ url_for('summary.index') }}" class="btn btn-outline btn-sm">Ringkasan</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

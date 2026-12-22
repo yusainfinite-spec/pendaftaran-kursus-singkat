@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar Pendaftaran{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Daftar Pendaftaran Peserta</h1>
+        <p class="page-subtitle">Daftar peserta yang telah terdaftar pada kelas kursus.</p>
+    </div>
+    <a href="{{ url_for('registrations.create_registration') }}" class="btn btn-accent">+ Daftar Peserta Baru</a>
+</div>
+
+<section class="card">
+    {% if registrations %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Peserta</th>
+                        <th>NIM / Identitas</th>
+                        <th>No. HP</th>
+                        <th>Email</th>
+                        <th>Kelas Kursus</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reg in registrations %}
+                    <tr>
+                        <td>#{{ reg.id }}</td>
+                        <td><strong>{{ reg.nama_peserta }}</strong></td>
+                        <td><code>{{ reg.nim_identitas }}</code></td>
+                        <td><code>{{ reg.no_hp }}</code></td>
+                        <td>{{ reg.email }}</td>
+                        <td>
+                            <a href="{{ url_for('search_detail.course_detail', course_id=reg.course_id) }}">
+                                {{ reg.kode_kursus }} — {{ reg.nama_kursus }}
+                            </a>
+                        </td>
+                        <td><span class="badge badge-open">{{ reg.status }}</span></td>
+                        <td>
+                            <a href="{{ url_for('search_detail.registration_detail', registration_id=reg.id) }}" class="btn btn-outline btn-sm">
+                                Detail
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Belum ada peserta yang mendaftar.</p>
+            <a href="{{ url_for('registrations.create_registration') }}" class="btn btn-accent btn-sm">Buka Form Pendaftaran</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

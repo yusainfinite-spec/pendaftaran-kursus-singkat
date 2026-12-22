@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Data Tidak Ditemukan{% endblock %}
+
+{% block content %}
+<section class="card empty-state">
+    <h1>404 — Data Tidak Ditemukan</h1>
+    <p>{{ message if message else "Halaman atau ID data yang diminta tidak tersedia." }}</p>
+    <div class="form-actions actions-center">
+        <a href="{{ url_for('courses.list_courses') }}" class="btn btn-primary">Kembali ke Daftar Kursus</a>
+        <a href="{{ url_for('index') }}" class="btn btn-outline">Ke Beranda</a>
+    </div>
+</section>
+{% endblock %}

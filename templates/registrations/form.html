@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Form Pendaftaran{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Form Pendaftaran Peserta</h1>
+        <p class="page-subtitle">Pilih satu kelas kursus yang tersedia dan lengkapi data peserta.</p>
+    </div>
+    <a href="{{ url_for('registrations.list_registrations') }}" class="btn btn-outline">Daftar Pendaftaran</a>
+</div>
+
+<section class="card">
+    {% if not course_options %}
+        <div class="empty-state">
+            <p>Belum ada kelas kursus terdaftar. Tambahkan kelas terlebih dahulu.</p>
+            <a href="{{ url_for('courses.create_course') }}" class="btn btn-primary btn-sm">Tambah Kelas Kursus</a>
+        </div>
+    {% else %}
+        {% if errors %}
+            <div class="alert alert-error" role="alert">
+                <strong>Pendaftaran tidak dapat diproses:</strong>
+                <ul>
+                    {% for field, msg in errors.items() %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="post" action="/pendaftaran/daftar" novalidate>
+            <div class="form-group">
+                <label for="course_id">Pilih Kelas Kursus <span class="required-mark">*</span></label>
+                <select
+                    id="course_id"
+                    name="course_id"
+                    class="form-control {% if errors.get('course_id') %}is-invalid{% endif %}"
+                >
+                    <option value="">-- Pilih Kelas Kursus --</option>
+                    {% for c in course_options %}
+                        {% set is_selected = (form_data.get('course_id') | string == c.id | string) %}
+                        {% set is_full = (c.jumlah_terdaftar >= c.kuota) %}
+                        {% if is_selected %}
+                            <option value="{{ c.id }}" selected>
+                                {{ c.kode_kursus }} — {{ c.nama_kursus }} ({% if is_full %}PENUH {{ c.jumlah_terdaftar }}/{{ c.kuota }}{% else %}Sisa {{ c.sisa_kuota }}/{{ c.kuota }}{% endif %})
+                            </option>
+                        {% else %}
+                            <option value="{{ c.id }}">
+                                {{ c.kode_kursus }} — {{ c.nama_kursus }} ({% if is_full %}PENUH {{ c.jumlah_terdaftar }}/{{ c.kuota }}{% else %}Sisa {{ c.sisa_kuota }}/{{ c.kuota }}{% endif %})
+                            </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                <div class="form-hint">Pendaftaran tidak dapat diproses jika kuota kelas sudah penuh.</div>
+                {% if errors.get('course_id') %}
+                    <div class="field-error">{{ errors.get('course_id') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nama_peserta">Nama Lengkap Peserta <span class="required-mark">*</span></label>
+                    <input
+                        type="text"
+                        id="nama_peserta"
+                        name="nama_peserta"
+                        class="form-control {% if errors.get('nama_peserta') %}is-invalid{% endif %}"
+                        value="{{ form_data.get('nama_peserta', '') }}"
+                        placeholder="Contoh: Bintang Pratama"
+                    >
+                    {% if errors.get('nama_peserta') %}
+                        <div class="field-error">{{ errors.get('nama_peserta') }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="nim_identitas">NIM / Nomor Identitas <span class="required-mark">*</span></label>
+                    <input
+                        type="text"
+                        id="nim_identitas"
+                        name="nim_identitas"
+                        class="form-control {% if errors.get('nim_identitas') %}is-invalid{% endif %}"
+                        value="{{ form_data.get('nim_identitas', '') }}"
+                        placeholder="Contoh: 014624099"
+                    >
+                    <div class="form-hint">Disimpan sebagai teks agar angka 0 di awal terjaga.</div>
+                    {% if errors.get('nim_identitas') %}
+                        <div class="field-error">{{ errors.get('nim_identitas') }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="no_hp">Nomor HP / WhatsApp <span class="required-mark">*</span></label>
+                    <input
+                        type="text"
+                        id="no_hp"
+                        name="no_hp"
+                        class="form-control {% if errors.get('no_hp') %}is-invalid{% endif %}"
+                        value="{{ form_data.get('no_hp', '') }}"
+                        placeholder="Contoh: 081234567890"
+                    >
+                    <div class="form-hint">10–15 digit angka, diawali 08.</div>
+                    {% if errors.get('no_hp') %}
+                        <div class="field-error">{{ errors.get('no_hp') }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Peserta <span class="required-mark">*</span></label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control {% if errors.get('email') %}is-invalid{% endif %}"
+                        value="{{ form_data.get('email', '') }}"
+                        placeholder="Contoh: bintang@contoh.ac.id"
+                    >
+                    <div class="form-hint">Satu email hanya bisa mendaftar satu kali per kelas.</div>
+                    {% if errors.get('email') %}
+                        <div class="field-error">{{ errors.get('email') }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-accent">Kirim Pendaftaran</button>
+                <a href="{{ url_for('registrations.list_registrations') }}" class="btn btn-outline">Batal</a>
+            </div>
+        </form>
+    {% endif %}
+</section>
+{% endblock %}

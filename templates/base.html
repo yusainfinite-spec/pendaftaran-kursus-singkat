@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KelasKilat{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="{{ url_for('index') }}" class="brand">
+                KelasKilat
+            </a>
+            <nav aria-label="Navigasi Utama">
+                <ul class="nav-links">
+                    <li>
+                        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">
+                            Beranda
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('courses.list_courses') }}" class="{% if request.endpoint == 'courses.list_courses' %}active{% endif %}">
+                            Daftar Kursus
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('courses.create_course') }}" class="{% if request.endpoint == 'courses.create_course' %}active{% endif %}">
+                            Tambah Kursus
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('search_detail.search_courses') }}" class="{% if request.endpoint == 'search_detail.search_courses' %}active{% endif %}">
+                            Cari Kursus
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('registrations.list_registrations') }}" class="{% if request.endpoint == 'registrations.list_registrations' %}active{% endif %}">
+                            Daftar Pendaftaran
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('registrations.create_registration') }}" class="{% if request.endpoint == 'registrations.create_registration' %}active{% endif %}">
+                            Daftar Peserta
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('summary.index') }}" class="{% if request.endpoint == 'summary.index' %}active{% endif %}">
+                            Ringkasan
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=True) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 KelasKilat. Seluruh hak cipta dilindungi.</span>
+            <span>Platform Pendaftaran Kursus Singkat</span>
+        </div>
+    </footer>
+</body>
+</html>

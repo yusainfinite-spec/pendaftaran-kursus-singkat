@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Detail {{ course.kode_kursus }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ course.kode_kursus }} — {{ course.nama_kursus }}</h1>
+        <p class="page-subtitle">Informasi kelas kursus dan daftar peserta terdaftar.</p>
+    </div>
+    <div class="header-actions">
+        {% if course.sisa_kuota > 0 %}
+            <a href="{{ url_for('registrations.create_registration', course_id=course.id) }}" class="btn btn-accent">
+                Daftar di Kelas Ini
+            </a>
+        {% endif %}
+        <a href="{{ url_for('courses.list_courses') }}" class="btn btn-outline">Kembali ke Daftar</a>
+    </div>
+</div>
+
+<section class="card">
+    <div class="detail-grid">
+        <div>
+            <div class="detail-item-label">Kode Kursus</div>
+            <div class="detail-item-value">{{ course.kode_kursus }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Kategori</div>
+            <div class="detail-item-value"><span class="badge badge-category">{{ course.kategori }}</span></div>
+        </div>
+        <div>
+            <div class="detail-item-label">Instruktur</div>
+            <div class="detail-item-value">{{ course.instruktur }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Tanggal Mulai</div>
+            <div class="detail-item-value">{{ course.tanggal_mulai | tanggal_id }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Biaya</div>
+            <div class="detail-item-value">{{ course.biaya | rupiah }}</div>
+        </div>
+        <div>
+            <div class="detail-item-label">Status Kuota</div>
+            <div class="detail-item-value">
+                {% if course.jumlah_terdaftar >= course.kuota %}
+                    <span class="badge badge-full">Penuh ({{ course.jumlah_terdaftar }}/{{ course.kuota }})</span>
+                {% else %}
+                    <span class="badge badge-open">Tersedia {{ course.sisa_kuota }} dari {{ course.kuota }} kursi</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="detail-item-label">Deskripsi Kelas</div>
+        <p class="detail-description">
+            {{ course.deskripsi if course.deskripsi else "Belum ada deskripsi." }}
+        </p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Peserta Terdaftar ({{ participants | length }})</h2>
+    {% if participants %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Peserta</th>
+                        <th>NIM / Identitas</th>
+                        <th>No. HP</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in participants %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ p.nama_peserta }}</td>
+                        <td><code>{{ p.nim_identitas }}</code></td>
+                        <td><code>{{ p.no_hp }}</code></td>
+                        <td>{{ p.email }}</td>
+                        <td><span class="badge badge-open">{{ p.status }}</span></td>
+                        <td>
+                            <a href="{{ url_for('search_detail.registration_detail', registration_id=p.id) }}" class="btn btn-outline btn-sm">
+                                Detail
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Belum ada peserta yang mendaftar pada kelas ini.</p>
+            {% if course.sisa_kuota > 0 %}
+                <a href="{{ url_for('registrations.create_registration', course_id=course.id) }}" class="btn btn-accent btn-sm">
+                    Daftarkan Peserta Pertama
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Tambah Kelas Kursus{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Tambah Kelas Kursus</h1>
+        <p class="page-subtitle">Lengkapi informasi kelas kursus baru yang akan dibuka untuk peserta.</p>
+    </div>
+    <a href="{{ url_for('courses.list_courses') }}" class="btn btn-outline">Kembali ke Daftar</a>
+</div>
+
+<section class="card">
+    {% if errors %}
+        <div class="alert alert-error" role="alert">
+            <strong>Data belum dapat disimpan:</strong>
+            <ul>
+                {% for field, msg in errors.items() %}
+                    <li>{{ msg }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" action="/kursus/tambah" novalidate>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="kode_kursus">Kode Kursus <span class="required-mark">*</span></label>
+                <input
+                    type="text"
+                    id="kode_kursus"
+                    name="kode_kursus"
+                    class="form-control {% if errors.get('kode_kursus') %}is-invalid{% endif %}"
+                    value="{{ form_data.get('kode_kursus', '') }}"
+                    placeholder="Contoh: PY-202"
+                >
+                <div class="form-hint">Unik, 3–20 karakter (huruf, angka, tanda -).</div>
+                {% if errors.get('kode_kursus') %}
+                    <div class="field-error">{{ errors.get('kode_kursus') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="nama_kursus">Nama Kursus <span class="required-mark">*</span></label>
+                <input
+                    type="text"
+                    id="nama_kursus"
+                    name="nama_kursus"
+                    class="form-control {% if errors.get('nama_kursus') %}is-invalid{% endif %}"
+                    value="{{ form_data.get('nama_kursus', '') }}"
+                    placeholder="Contoh: Pemrograman Python Dasar"
+                >
+                {% if errors.get('nama_kursus') %}
+                    <div class="field-error">{{ errors.get('nama_kursus') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="kategori">Kategori <span class="required-mark">*</span></label>
+                <select
+                    id="kategori"
+                    name="kategori"
+                    class="form-control {% if errors.get('kategori') %}is-invalid{% endif %}"
+                >
+                    <option value="">-- Pilih Kategori --</option>
+                    {% for cat in categories %}
+                        {% if form_data.get('kategori') == cat %}
+                            <option value="{{ cat }}" selected>{{ cat }}</option>
+                        {% else %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                {% if errors.get('kategori') %}
+                    <div class="field-error">{{ errors.get('kategori') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="instruktur">Nama Instruktur <span class="required-mark">*</span></label>
+                <input
+                    type="text"
+                    id="instruktur"
+                    name="instruktur"
+                    class="form-control {% if errors.get('instruktur') %}is-invalid{% endif %}"
+                    value="{{ form_data.get('instruktur', '') }}"
+                    placeholder="Contoh: Andi Saputra, M.Kom"
+                >
+                {% if errors.get('instruktur') %}
+                    <div class="field-error">{{ errors.get('instruktur') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal_mulai">Tanggal Mulai <span class="required-mark">*</span></label>
+                <input
+                    type="date"
+                    id="tanggal_mulai"
+                    name="tanggal_mulai"
+                    class="form-control {% if errors.get('tanggal_mulai') %}is-invalid{% endif %}"
+                    value="{{ form_data.get('tanggal_mulai', '') }}"
+                >
+                {% if errors.get('tanggal_mulai') %}
+                    <div class="field-error">{{ errors.get('tanggal_mulai') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="kuota">Kuota Peserta <span class="required-mark">*</span></label>
+                <input
+                    type="number"
+                    id="kuota"
+                    name="kuota"
+                    class="form-control {% if errors.get('kuota') %}is-invalid{% endif %}"
+                    value="{{ form_data.get('kuota', '') }}"
+                    placeholder="Contoh: 20"
+                >
+                <div class="form-hint">Harus lebih dari 0.</div>
+                {% if errors.get('kuota') %}
+                    <div class="field-error">{{ errors.get('kuota') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="biaya">Biaya Kursus (Rp) <span class="required-mark">*</span></label>
+                <input
+                    type="number"
+                    id="biaya"
+                    name="biaya"
+                    class="form-control {% if errors.get('biaya') %}is-invalid{% endif %}"
+                    value="{{ form_data.get('biaya', '') }}"
+                    placeholder="Isi 0 jika gratis"
+                >
+                {% if errors.get('biaya') %}
+                    <div class="field-error">{{ errors.get('biaya') }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="deskripsi">Deskripsi Singkat (Opsional)</label>
+            <textarea
+                id="deskripsi"
+                name="deskripsi"
+                rows="3"
+                class="form-control {% if errors.get('deskripsi') %}is-invalid{% endif %}"
+                placeholder="Ringkasan materi kelas..."
+            >{{ form_data.get('deskripsi', '') }}</textarea>
+            {% if errors.get('deskripsi') %}
+                <div class="field-error">{{ errors.get('deskripsi') }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Kelas Kursus</button>
+            <a href="{{ url_for('courses.list_courses') }}" class="btn btn-outline">Batal</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
